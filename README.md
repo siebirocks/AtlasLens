@@ -9,7 +9,7 @@ AtlasLens started with a simple idea: spending more time playing and less time s
 </p>
 
 <p align="center">
-  <img src="docs/main-window.png" alt="AtlasLens main window with the three overlay features" width="410">
+  <img src="docs/main-window-v0.4.1.png" alt="AtlasLens main window with the three overlay features" width="410">
 </p>
 
 ## Get started
@@ -27,10 +27,7 @@ Choose the version that suits you. Both use the same application; no extra runti
 
 A cleaner charcoal-and-gold interface with rounded cards, switches and a clearer market status. The same compact layout now extends to the settings and all 34 editable rune ratings. No changes to the game scan or price-checking behaviour.
 
-<details>
-<summary>See settings and rune ratings</summary>
-<p align="center"><img src="docs/settings.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings.png" alt="All 34 personal rune ratings" width="410"></p>
-</details>
+<p align="center"><img src="docs/settings-v0.4.1.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.4.1.png" alt="All 34 personal rune ratings" width="410"></p>
 
 ## What AtlasLens does
 
