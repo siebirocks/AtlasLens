@@ -1,0 +1,2 @@
+07edff9eab3bec4be865833cee915bdacef8078ebb1623942ca883c2439af1fd  AtlasLens-0.4.7-Windows-x64-Portable.zip
+3e1dcf0cdbaf91b14d1d57e452d620f2b61c23d03cbe7fb7684648b165eb9eee  AtlasLens-0.4.7-Setup-Windows-x64.exe
