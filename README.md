@@ -9,7 +9,7 @@ AtlasLens started with a simple idea: spending more time playing and less time s
 </p>
 
 <p align="center">
-  <img src="docs/main-window-v0.4.5.png" alt="AtlasLens main window with the three overlay features" width="410">
+  <img src="docs/main-window-v0.4.6.png" alt="AtlasLens main window with the three overlay features" width="410">
 </p>
 
 ## Get started
@@ -18,12 +18,24 @@ Choose the version that suits you. Both use the same application; no extra runti
 
 | Version | Download |
 | --- | --- |
-| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.5/AtlasLens-0.4.5-Windows-x64-Portable.zip) |
-| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.5/AtlasLens-0.4.5-Setup-Windows-x64.exe) |
+| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.6/AtlasLens-0.4.6-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.6/AtlasLens-0.4.6-Setup-Windows-x64.exe) |
 
 > **Windows security note:** AtlasLens is currently unsigned. Microsoft Defender SmartScreen or Smart App Control may warn about or block the application. Download only from the official GitHub release, verify the SHA-256 checksums in `SHA256SUMS.txt`, and keep Windows security protections enabled. If Defender detects a threat, please report the exact detection in [GitHub Issues](https://github.com/siebirocks/AtlasLens/issues).
 
-## What's new in 0.4.5
+## What's new in 0.4.6
+
+**Your chosen runes, at a glance.** The new compact rune strip sits at the top center of the game while you inspect a manually scanned Remnant. It shows the original rune symbols without duplicates. Hover over any icon to see its name. Uncertain selections display a grey ?. The strip disappears along with the Remnant overlay, so it stays out of the way while you play.
+
+<p align="center"><img src="docs/selected-runes-v0.4.6.png" alt="Compact centered rune-history overlay with Opulent Rune hover tooltip" width="760"></p>
+
+<sub>Illustrative placement and hover design, not a live in-game screenshot.</sub>
+
+**Stay up to date.** At startup, AtlasLens checks GitHub once in the background. If a newer stable release is available, a small gold button appears next to the version number. Click it to open the official release page. Nothing is downloaded or installed automatically, and the market prices work as before.
+
+<p align="center"><img src="docs/update-available-v0.4.6.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
+
+### Improvements introduced in 0.4.5
 
 Rune selection tracking now uses visual context from the same manual scan to distinguish similar-looking Remnants. A red × means a previously recorded selection; a grey ? means an uncertain selection, such as a changed recipe list. A click on a supported stash slot hides just its price, while a tab change, scroll or other invalidating input hides the old overlay. No new scans, market endpoints, backend or subscription.
 
@@ -39,7 +51,7 @@ AtlasLens now has its own gold compass icon on the executable, taskbar, tray and
 
 **See which runes you have already chosen.** After a normal Remnant scan, AtlasLens remembers the runes from a recognised reward you click in a Grand Expedition. A red × marks previously recorded runes and BEST CHAIN prioritises new effects, including combinations with two propagating runes. No extra confirmation key. The 34 custom Gold, Green and Red ratings and original rune symbols remain available.
 
-<p align="center"><img src="docs/settings-v0.4.5.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.4.5.png" alt="All 34 personal rune ratings" width="410"></p>
+<p align="center"><img src="docs/settings-v0.4.6.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.4.6.png" alt="All 34 personal rune ratings" width="410"></p>
 
 ## What AtlasLens does
 
@@ -74,7 +86,7 @@ When a recognised Grand Expedition reward is clicked after your manual scan, Atl
 1. Start AtlasLens and open Path of Exile 2 in borderless windowed mode.
 2. Open a supported stash tab or Remnant panel.
 3. Press **Alt + F** to scan. Scan again after switching tabs or rerolling a remnant.
-4. Press **Ctrl + Alt + Backspace** to hide the overlay.
+4. Hover over a selected rune in the compact strip to see its name; press **Ctrl + Alt + Backspace** to hide the overlay.
 
 You can change the scan hotkey, currency, language, opacity and font size in **Settings**. Change rune priorities in **Edit rune ratings**. If another price overlay also uses Alt + F, close it first or choose a different shortcut.
 
@@ -86,4 +98,4 @@ The Portable ZIP includes the complete source, build instructions and third-part
 
 ---
 
-*AtlasLens is an independent, non-commercial project and is not affiliated with or endorsed by Grinding Gear Games. It reads the screen only when you manually trigger a scan, does not send game inputs, and does not read game-process memory. During a manually requested scan and its visible results in the confirmed game window, a local read-only input receiver observes reward and stash-slot clicks and invalidates stale coordinates on other input. Visual context uses only local small brightness descriptors computed from the same manual image; none of those descriptors or captured screens are transmitted. It never saves keyboard codes, typed text or mouse movement. Only local rune selections are retained for the current chain; the game log is read for area identity, not chat content. [GGG third-party policy](https://www.pathofexile.com/developer/docs#policy). Game reference images and currency art belong to their respective owners; see the bundled data-source notes.*
+*AtlasLens is an independent, non-commercial project and is not affiliated with or endorsed by Grinding Gear Games. It reads the screen only when you manually trigger a scan, does not send game inputs, and does not read game-process memory. During a manually requested scan and its visible results in the confirmed game window, a local read-only input receiver observes reward and stash-slot clicks and invalidates stale coordinates on other input. Visual context uses only local small brightness descriptors computed from the same manual image; none of those descriptors or captured screens are transmitted. It never saves keyboard codes, typed text or mouse movement. The rune strip uses the current cursor position only to display a local name tooltip while the manual overlay is visible. The startup update check is a single public GitHub release request; no automatic download or installation. Only local rune selections are retained for the current chain; the game log is read for area identity, not chat content. [GGG third-party policy](https://www.pathofexile.com/developer/docs#policy). Game reference images and currency art belong to their respective owners; see the bundled data-source notes.*
