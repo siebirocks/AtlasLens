@@ -21,6 +21,8 @@ Choose the version that suits you. Both use the same application; no extra runti
 | **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.0/AtlasLens-0.4.0-Windows-x64-Portable.zip) |
 | **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.0/AtlasLens-0.4.0-Setup-Windows-x64.exe) |
 
+> **Windows security note:** AtlasLens is currently unsigned. Microsoft Defender SmartScreen or Smart App Control may warn about or block the application. Download only from the official GitHub release, verify the SHA-256 checksums in `SHA256SUMS.txt`, and keep Windows security protections enabled. If Defender detects a threat, please report the exact detection in [GitHub Issues](https://github.com/siebirocks/AtlasLens/issues).
+
 ## What AtlasLens does
 
 ### Stash Price Checker
