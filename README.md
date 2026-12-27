@@ -9,7 +9,7 @@ AtlasLens started with a simple idea: spending more time playing and less time s
 </p>
 
 <p align="center">
-  <img src="docs/main-window-v0.4.4.png" alt="AtlasLens main window with the three overlay features" width="410">
+  <img src="docs/main-window-v0.4.5.png" alt="AtlasLens main window with the three overlay features" width="410">
 </p>
 
 ## Get started
@@ -18,12 +18,16 @@ Choose the version that suits you. Both use the same application; no extra runti
 
 | Version | Download |
 | --- | --- |
-| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.4/AtlasLens-0.4.4-Windows-x64-Portable.zip) |
-| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.4/AtlasLens-0.4.4-Setup-Windows-x64.exe) |
+| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.5/AtlasLens-0.4.5-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.5/AtlasLens-0.4.5-Setup-Windows-x64.exe) |
 
 > **Windows security note:** AtlasLens is currently unsigned. Microsoft Defender SmartScreen or Smart App Control may warn about or block the application. Download only from the official GitHub release, verify the SHA-256 checksums in `SHA256SUMS.txt`, and keep Windows security protections enabled. If Defender detects a threat, please report the exact detection in [GitHub Issues](https://github.com/siebirocks/AtlasLens/issues).
 
-## What's new in 0.4.4
+## What's new in 0.4.5
+
+Rune selection tracking now uses visual context from the same manual scan to distinguish similar-looking Remnants. A red × means a previously recorded selection; a grey ? means an uncertain selection, such as a changed recipe list. A click on a supported stash slot hides just its price, while a tab change, scroll or other invalidating input hides the old overlay. No new scans, market endpoints, backend or subscription.
+
+### App icon introduced in 0.4.4
 
 AtlasLens now has its own gold compass icon on the executable, taskbar, tray and installer. The price and rune-chain features from 0.4.3 are unchanged.
 
@@ -35,7 +39,7 @@ AtlasLens now has its own gold compass icon on the executable, taskbar, tray and
 
 **See which runes you have already chosen.** After a normal Remnant scan, AtlasLens remembers the runes from a recognised reward you click in a Grand Expedition. A red × marks previously recorded runes and BEST CHAIN prioritises new effects, including combinations with two propagating runes. No extra confirmation key. The 34 custom Gold, Green and Red ratings and original rune symbols remain available.
 
-<p align="center"><img src="docs/settings-v0.4.4.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.4.4.png" alt="All 34 personal rune ratings" width="410"></p>
+<p align="center"><img src="docs/settings-v0.4.5.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.4.5.png" alt="All 34 personal rune ratings" width="410"></p>
 
 ## What AtlasLens does
 
@@ -59,7 +63,7 @@ Focus on the runes that actually carry forward. A gold star is the highest prior
 
 Click any of the 34 rune rows to cycle Gold → Green → Red → Gold. Your preferences are saved locally; Reset ratings restores the defaults. Only recognised gold-framed carry-over runes are marked.
 
-When a recognised Grand Expedition reward is clicked after your manual scan, AtlasLens records its propagating runes locally. A red × means the rune was already selected in this tracked chain; it contributes no additional value to BEST CHAIN. A new logbook area/seed clears the history automatically through the local `Client.txt` area entries. **Clear chain** is available if you change your plan. Selection tracking is inferred from clicks, not a read of actual in-game activation; unreadable rows or a missing log are not guessed. Rerolls or missed clicks can leave the local history out of sync.
+When a recognised Grand Expedition reward is clicked after your manual scan, AtlasLens records its propagating runes locally. A red × means the rune was previously recorded in this tracked chain; it contributes no additional value to BEST CHAIN. A grey ? marks an uncertain earlier selection; it does not count as a confidently new effect. A new logbook area/seed clears the history automatically through the local `Client.txt` area entries. **Clear chain** is available if you change your plan. Selection tracking is inferred from clicks, not a read of actual in-game activation; unreadable rows or a missing log are not guessed. Rerolls or missed clicks can leave the local history out of sync.
 
 <p align="center"><img src="docs/rune-chain-v0.4.3.png" alt="Illustrative red cross for already-selected Opulent and BEST CHAIN for two new runes" width="680"></p>
 
@@ -82,4 +86,4 @@ The Portable ZIP includes the complete source, build instructions and third-part
 
 ---
 
-*AtlasLens is an independent, non-commercial project and is not affiliated with or endorsed by Grinding Gear Games. It reads the screen only when you manually trigger a scan, does not send game inputs, and does not read game-process memory. While a recognised remnant list is displayed, a local read-only input receiver observes the reward click and invalidates stale coordinates on other input. It never saves keyboard codes, typed text or mouse movement. Only local rune selections are retained for the current chain; the game log is read for area identity, not chat content. [GGG third-party policy](https://www.pathofexile.com/developer/docs#policy). Game reference images and currency art belong to their respective owners; see the bundled data-source notes.*
+*AtlasLens is an independent, non-commercial project and is not affiliated with or endorsed by Grinding Gear Games. It reads the screen only when you manually trigger a scan, does not send game inputs, and does not read game-process memory. During a manually requested scan and its visible results in the confirmed game window, a local read-only input receiver observes reward and stash-slot clicks and invalidates stale coordinates on other input. Visual context uses only local small brightness descriptors computed from the same manual image; none of those descriptors or captured screens are transmitted. It never saves keyboard codes, typed text or mouse movement. Only local rune selections are retained for the current chain; the game log is read for area identity, not chat content. [GGG third-party policy](https://www.pathofexile.com/developer/docs#policy). Game reference images and currency art belong to their respective owners; see the bundled data-source notes.*
