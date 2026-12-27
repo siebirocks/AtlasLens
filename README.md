@@ -18,10 +18,19 @@ Choose the version that suits you. Both use the same application; no extra runti
 
 | Version | Download |
 | --- | --- |
-| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.0/AtlasLens-0.4.0-Windows-x64-Portable.zip) |
-| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.0/AtlasLens-0.4.0-Setup-Windows-x64.exe) |
+| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.1/AtlasLens-0.4.1-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.1/AtlasLens-0.4.1-Setup-Windows-x64.exe) |
 
 > **Windows security note:** AtlasLens is currently unsigned. Microsoft Defender SmartScreen or Smart App Control may warn about or block the application. Download only from the official GitHub release, verify the SHA-256 checksums in `SHA256SUMS.txt`, and keep Windows security protections enabled. If Defender detects a threat, please report the exact detection in [GitHub Issues](https://github.com/siebirocks/AtlasLens/issues).
+
+## What's new in 0.4.1
+
+A cleaner charcoal-and-gold interface with rounded cards, switches and a clearer market status. The same compact layout now extends to the settings and all 34 editable rune ratings. No changes to the game scan or price-checking behaviour.
+
+<details>
+<summary>See settings and rune ratings</summary>
+<p align="center"><img src="docs/settings.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings.png" alt="All 34 personal rune ratings" width="410"></p>
+</details>
 
 ## What AtlasLens does
 
@@ -43,7 +52,7 @@ You can change any rating in the program, so you're not locked into someone else
 
 <p align="center"><img src="docs/rune-chain.png" alt="Illustrative two-rune example with BEST CHAIN highlighted" width="680"></p>
 
-<sub>Illustrative overlay previews based on public game references. Gold frames in the rune-chain example are simulated to demonstrate the feature.</sub>
+<sub>Main window and settings are offline-rendered previews from the application UI layout. Illustrative overlay previews based on public game references. Gold frames in the rune-chain example are simulated to demonstrate the feature.</sub>
 
 ## Controls
 
