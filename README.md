@@ -9,7 +9,7 @@ AtlasLens started with a simple idea: spending more time playing and less time s
 </p>
 
 <p align="center">
-  <img src="docs/main-window-v0.4.1.png" alt="AtlasLens main window with the three overlay features" width="410">
+  <img src="docs/main-window-v0.4.2.png" alt="AtlasLens main window with the three overlay features" width="410">
 </p>
 
 ## Get started
@@ -18,16 +18,16 @@ Choose the version that suits you. Both use the same application; no extra runti
 
 | Version | Download |
 | --- | --- |
-| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.1/AtlasLens-0.4.1-Windows-x64-Portable.zip) |
-| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.1/AtlasLens-0.4.1-Setup-Windows-x64.exe) |
+| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.2/AtlasLens-0.4.2-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.2/AtlasLens-0.4.2-Setup-Windows-x64.exe) |
 
 > **Windows security note:** AtlasLens is currently unsigned. Microsoft Defender SmartScreen or Smart App Control may warn about or block the application. Download only from the official GitHub release, verify the SHA-256 checksums in `SHA256SUMS.txt`, and keep Windows security protections enabled. If Defender detects a threat, please report the exact detection in [GitHub Issues](https://github.com/siebirocks/AtlasLens/issues).
 
-## What's new in 0.4.1
+## What's new in 0.4.2
 
-A cleaner charcoal-and-gold interface with rounded cards, switches and a clearer market status. The same compact layout now extends to the settings and all 34 editable rune ratings. No changes to the game scan or price-checking behaviour.
+All 34 rune ratings now display their original in-game symbols. Every rune can be rated GOLD ★, GREEN or RED; Opulent defaults to Gold, but priorities are fully customisable. The rounded charcoal-and-gold interface, market status and compact layout remain unchanged.
 
-<p align="center"><img src="docs/settings-v0.4.1.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.4.1.png" alt="All 34 personal rune ratings" width="410"></p>
+<p align="center"><img src="docs/settings-v0.4.2.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.4.2.png" alt="All 34 personal rune ratings" width="410"></p>
 
 ## What AtlasLens does
 
@@ -43,11 +43,11 @@ See what each visible reward is worth in Exalted, Chaos or Divine Orbs. The rewa
 
 ### Rune Chain Checker
 
-Focus on the runes that actually carry forward. A green mark means keep, a red mark means consider rerolling, and a gold star highlights Opulent when it's rated green. When two or more runes carry forward, AtlasLens compares the recognised combinations and highlights the best one according to your rune ratings.
+Focus on the runes that actually carry forward. A gold star is the highest priority, green means keep, and red means consider rerolling. Opulent defaults to Gold, but any rune can be assigned Gold, Green or Red. When two or more runes carry forward, AtlasLens compares recognised combinations by distinct Gold runes first, then Green runes, then fewer Red runes.
 
-You can change any rating in the program, so you're not locked into someone else's preferences.
+Click any of the 34 rune rows to cycle Gold → Green → Red → Gold. Your preferences are saved locally; Reset restores the defaults. Only confirmed carry-over runes are marked in-game.
 
-<p align="center"><img src="docs/rune-chain.png" alt="Illustrative two-rune example with BEST CHAIN highlighted" width="680"></p>
+<p align="center"><img src="docs/rune-chain-v0.4.2.png" alt="Illustrative two-rune example with BEST CHAIN highlighted" width="680"></p>
 
 <sub>Main window and settings are offline-rendered previews from the application UI layout. Illustrative overlay previews based on public game references. Gold frames in the rune-chain example are simulated to demonstrate the feature.</sub>
 
