@@ -35,6 +35,10 @@ All 34 rune ratings now display their original in-game symbols. Every rune can b
 
 See the individual market value of currency, runes, essences and other supported stash contents directly beside their slots. The public market data refreshes in the background, so you don't have to look up each item separately.
 
+<p align="center"><img src="docs/stash-prices-v0.4.2.png" alt="Currency stash with per-item Exalted, Chaos and Divine prices" width="760"></p>
+
+<sub>Illustrative preview using a grayscale currency-tab reference and a recorded market snapshot from 27 December 2026. Prices are per item, not per stack.</sub>
+
 ### Remnant Price Checker
 
 See what each visible reward is worth in Exalted, Chaos or Divine Orbs. The reward with the highest reliably recognised value gets a star, making it easier to decide what to pick at a glance.
