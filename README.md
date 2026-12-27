@@ -1,30 +1,63 @@
-# AtlasLens for Path of Exile 2
+# AtlasLens
 
-A small, native Windows x64 overlay for Path of Exile 2. AtlasLens is an independent, non-commercial project and is not affiliated with or endorsed by Grinding Gear Games.
+**Stay in Path of Exile 2. Know what your loot is worth.**
 
-## Download
+AtlasLens started with a simple idea: spending more time playing and less time switching between the game and price-checking websites. It’s a lightweight Windows overlay focused on three things: stash prices, remnant rewards, and building a good rune chain.
 
-[Latest release](https://github.com/siebirocks/AtlasLens/releases/latest)
+<p align="center">
+  <a href="https://github.com/siebirocks/AtlasLens/releases/latest"><strong>Download AtlasLens</strong></a> · Windows x64 · Portable or Installer · English / Deutsch
+</p>
 
-- **Portable ZIP** – extract to a writable folder and launch `AtlasLens.exe`. Includes source code, build instructions and test reports.
-- **Windows installer** – run the setup executable; installs for your Windows user with a Start menu entry and uninstaller. No additional runtime installation is needed.
+<p align="center">
+  <img src="docs/main-window.png" alt="AtlasLens main window with the three overlay features" width="410">
+</p>
 
-Both packages use the same Windows x64 application binary. The installer is unsigned.
+## Get started
 
-## Features
+Choose the version that suits you. Both use the same application; no extra runtime downloads are needed.
 
-- Individual market prices in supported specialised stash tabs.
-- Remnant reward prices with Currency icons and a star for the highest reliably valued reward.
-- Rune Chain evaluation: only confirmed gold-framed carry-over runes get marks, a gold star for Opulent when rated green, and best recognised combinations when two or more carry-over runes are available.
-- Configurable rune ratings, English by default (German available), configurable manual scan hotkey (Alt+F by default).
-- Public market data refreshes independently in the background. Each screen scan is manually triggered; AtlasLens does not send game inputs or read game-process memory.
+| Version | Download |
+| --- | --- |
+| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.0/AtlasLens-0.4.0-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.0/AtlasLens-0.4.0-Setup-Windows-x64.exe) |
 
-## Usage
+## What AtlasLens does
 
-Open the relevant stash tab or Remnant panel in PoE 2's borderless windowed mode and press **Alt+F**. Scan again after changing the panel or rerolling. **Ctrl+Alt+Backspace** hides the overlay. Exit any older price overlays that use the same hotkey before starting AtlasLens.
+### Stash Price Checker
 
-## Verification and limitations
+See the individual market value of currency, runes, essences and other supported stash contents directly beside their slots. The public market data refreshes in the background, so you don't have to look up each item separately.
 
-Version 0.4.0 passed 52 automated tests plus a separate live public-market audit (45 subtests, race detection and static analysis). Portable and installer contents were verified against the same cross-compiled binary. Actual Windows installation, OCR, overlay rendering and live game behaviour still require a Windows/PoE 2 smoke test. Prices are estimates; unknowns, legacy items and derived values are distinguished. Rune advice ranks recognised visible options, not the complete expedition route.
+### Remnant Price Checker
 
-See the bundled README, changelog, data-source documentation and third-party notices. [GGG third-party policy](https://www.pathofexile.com/developer/docs#policy).
+See what each visible reward is worth in Exalted, Chaos or Divine Orbs. The reward with the highest reliably recognised value gets a star, making it easier to decide what to pick at a glance.
+
+<p align="center"><img src="docs/remnant-prices.png" alt="Remnant price preview with currency symbols" width="760"></p>
+
+### Rune Chain Checker
+
+Focus on the runes that actually carry forward. A green mark means keep, a red mark means consider rerolling, and a gold star highlights Opulent when it's rated green. When two or more runes carry forward, AtlasLens compares the recognised combinations and highlights the best one according to your rune ratings.
+
+You can change any rating in the program, so you're not locked into someone else's preferences.
+
+<p align="center"><img src="docs/rune-chain.png" alt="Illustrative two-rune example with BEST CHAIN highlighted" width="680"></p>
+
+<sub>Illustrative overlay previews based on public game references. Gold frames in the rune-chain example are simulated to demonstrate the feature.</sub>
+
+## Controls
+
+1. Start AtlasLens and open Path of Exile 2 in borderless windowed mode.
+2. Open a supported stash tab or Remnant panel.
+3. Press **Alt + F** to scan. Scan again after switching tabs or rerolling a remnant.
+4. Press **Ctrl + Alt + Backspace** to hide the overlay.
+
+You can change the scan hotkey, currency, language, opacity and font size in **Settings**. Change rune priorities in **Edit rune ratings**. If another price overlay also uses Alt + F, close it first or choose a different shortcut.
+
+## Feedback
+
+Something missing? Found a bug or a way to make AtlasLens better? [Open an issue](https://github.com/siebirocks/AtlasLens/issues). Please include the version you're using and a short description of what happened.
+
+The Portable ZIP includes the complete source, build instructions and third-party notices.
+
+---
+
+*AtlasLens is an independent, non-commercial project and is not affiliated with or endorsed by Grinding Gear Games. It reads the screen only when you manually trigger a scan, does not send game inputs, and does not read game-process memory. [GGG third-party policy](https://www.pathofexile.com/developer/docs#policy). Game reference images and currency art belong to their respective owners; see the bundled data-source notes.*
