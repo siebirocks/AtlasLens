@@ -1,0 +1,59 @@
+name: Publish prepared AtlasLens release
+
+on:
+  push:
+    branches:
+      - 'release-staging/**'
+    paths:
+      - '.release/request.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlaslens-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'siebirocks/AtlasLens'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch exact staged commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git fetch --depth 1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify and publish approved release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(jq -er '.version' .release/request.json)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$GITHUB_REF_NAME" = "release-staging/v$version"
+          cd .release
+          portable="AtlasLens-$version-Windows-x64-Portable.zip"
+          installer="AtlasLens-$version-Setup-Windows-x64.exe"
+          tag="v$version"
+          test -f "$portable" && test -f "$installer" && test -f release-notes.md
+          # Refuse any checksum manifest containing unexpected filenames.
+          test "$(wc -l < SHA256SUMS.txt)" -eq 2
+          diff -u <(printf '%s\n' "$installer" "$portable" | sort) <(awk '{print $2}' SHA256SUMS.txt | sort)
+          sha256sum --check SHA256SUMS.txt
+          unzip -tq "$portable"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to replace it."
+            exit 1
+          fi
+          gh release create "$tag" "$portable" "$installer" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target main --title "AtlasLens $version" --notes-file release-notes.md --draft
+          mkdir verified
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir verified
+          (cd verified && cmp SHA256SUMS.txt ../SHA256SUMS.txt && sha256sum --check SHA256SUMS.txt)
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest
