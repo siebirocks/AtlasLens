@@ -9,7 +9,7 @@ AtlasLens started with a simple idea: spending more time playing and less time s
 </p>
 
 <p align="center">
-  <img src="docs/main-window-v0.4.9.png" alt="AtlasLens main window with the three overlay features" width="410">
+  <img src="docs/main-window-v0.5.0.png" alt="AtlasLens main window with the three overlay features" width="410">
 </p>
 
 ## Get started
@@ -18,12 +18,20 @@ Choose the version that suits you. Both use the same application; no extra runti
 
 | Version | Download |
 | --- | --- |
-| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.9/AtlasLens-0.4.9-Windows-x64-Portable.zip) |
-| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.9/AtlasLens-0.4.9-Setup-Windows-x64.exe) |
+| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.0/AtlasLens-0.5.0-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.0/AtlasLens-0.5.0-Setup-Windows-x64.exe) |
 
 > **Windows security note:** AtlasLens is currently unsigned. Microsoft Defender SmartScreen or Smart App Control may warn about or block the application. Download only from the official GitHub release, verify the SHA-256 checksums in `SHA256SUMS.txt`, and keep Windows security protections enabled. If Defender detects a threat, please report the exact detection in [GitHub Issues](https://github.com/siebirocks/AtlasLens/issues).
 
-## What's new in 0.4.9
+## What's new in 0.5.0
+
+**Faster recognition, same results.** AtlasLens now reads and compares pixels more efficiently, reuses sample positions and avoids unnecessary temporary allocations. The fallback that searches for a Remnant title uses a bounded local luminance cache.
+
+In offline RGBA reference-image benchmarks, the rune-symbol detector took roughly 170 ms instead of 365 ms, and the title-search fallback fell from around 1.64 s to 0.15–0.17 s. The exact recognition results matched 0.4.9 across 51 reference images. These are individual recognition stages measured on Linux, not end-to-end Windows in-game timings. Capture and Windows OCR have not been changed.
+
+No changes to prices, custom rune priorities, the three overlay features, recognition thresholds or the manual scan hotkey. No additional downloads or game inputs.
+
+### Improvements introduced in 0.4.9
 
 - **Keep your rune history.** A temporarily missing or unreadable game log no longer erases earlier observations. They are marked uncertain until the expedition is confirmed again; a confirmed new area still resets the chain.
 - **Safer Bait / Power recognition.** Both use the same symbol. When the recipe cannot distinguish them, AtlasLens shows a grey ? instead of a misleading Power rating.
@@ -53,7 +61,7 @@ No changes to market prices or the startup update check.
 
 **Update notifications.** AtlasLens checks GitHub at startup and when you click Check for updates. If a newer stable release is available, a small gold button appears next to the version number. Click it to open the official release page, or use Check again to refresh the available version. Nothing is downloaded or installed automatically, and the market prices work as before.
 
-<p align="center"><img src="docs/update-available-v0.4.9.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
+<p align="center"><img src="docs/update-available-v0.5.0.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
 
 ### Improvements introduced in 0.4.5
 
@@ -71,7 +79,7 @@ AtlasLens now has its own gold compass icon on the executable, taskbar, tray and
 
 **See which runes you have already chosen.** After a normal Remnant scan, AtlasLens remembers the runes from a recognised reward you click in a Grand Expedition. A red × marks previously recorded runes and BEST CHAIN prioritises new effects, including combinations with two propagating runes. No extra confirmation key. The 34 custom Gold, Green and Red ratings and original rune symbols remain available.
 
-<p align="center"><img src="docs/settings-v0.4.9.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.4.9.png" alt="All 34 personal rune ratings" width="410"></p>
+<p align="center"><img src="docs/settings-v0.5.0.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.5.0.png" alt="All 34 personal rune ratings" width="410"></p>
 
 ## What AtlasLens does
 
