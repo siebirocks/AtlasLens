@@ -9,7 +9,7 @@ AtlasLens started with a simple idea: spending more time playing and less time s
 </p>
 
 <p align="center">
-  <img src="docs/main-window-v0.4.8.png" alt="AtlasLens main window with the three overlay features" width="410">
+  <img src="docs/main-window-v0.4.9.png" alt="AtlasLens main window with the three overlay features" width="410">
 </p>
 
 ## Get started
@@ -18,12 +18,20 @@ Choose the version that suits you. Both use the same application; no extra runti
 
 | Version | Download |
 | --- | --- |
-| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.8/AtlasLens-0.4.8-Windows-x64-Portable.zip) |
-| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.8/AtlasLens-0.4.8-Setup-Windows-x64.exe) |
+| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.9/AtlasLens-0.4.9-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.4.9/AtlasLens-0.4.9-Setup-Windows-x64.exe) |
 
 > **Windows security note:** AtlasLens is currently unsigned. Microsoft Defender SmartScreen or Smart App Control may warn about or block the application. Download only from the official GitHub release, verify the SHA-256 checksums in `SHA256SUMS.txt`, and keep Windows security protections enabled. If Defender detects a threat, please report the exact detection in [GitHub Issues](https://github.com/siebirocks/AtlasLens/issues).
 
-## What's new in 0.4.8
+## What's new in 0.4.9
+
+- **Keep your rune history.** A temporarily missing or unreadable game log no longer erases earlier observations. They are marked uncertain until the expedition is confirmed again; a confirmed new area still resets the chain.
+- **Safer Bait / Power recognition.** Both use the same symbol. When the recipe cannot distinguish them, AtlasLens shows a grey ? instead of a misleading Power rating.
+- **Check again.** The gold Update available link remains visible, and the separate Check again button lets you recheck without restarting.
+
+The market price requests, stash pricing and manual scan workflow remain as before.
+
+### Improvements introduced in 0.4.8
 
 **Check for updates whenever you want.** Click the new button next to the version number. AtlasLens checks the latest stable GitHub release in the background. It briefly shows **Up to date** or **Check failed** if there is no newer release or the request fails. **Update available** opens the official release page. The startup check still runs automatically. No downloads or installations happen automatically, and the market prices work as before.
 
@@ -43,9 +51,9 @@ No changes to market prices or the startup update check.
 
 <sub>Illustrative placement and hover design, not a live in-game screenshot.</sub>
 
-**Update notifications.** AtlasLens checks GitHub at startup and when you click Check for updates. If a newer stable release is available, a small gold button appears next to the version number. Click it to open the official release page. Nothing is downloaded or installed automatically, and the market prices work as before.
+**Update notifications.** AtlasLens checks GitHub at startup and when you click Check for updates. If a newer stable release is available, a small gold button appears next to the version number. Click it to open the official release page, or use Check again to refresh the available version. Nothing is downloaded or installed automatically, and the market prices work as before.
 
-<p align="center"><img src="docs/update-available-v0.4.8.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
+<p align="center"><img src="docs/update-available-v0.4.9.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
 
 ### Improvements introduced in 0.4.5
 
@@ -63,7 +71,7 @@ AtlasLens now has its own gold compass icon on the executable, taskbar, tray and
 
 **See which runes you have already chosen.** After a normal Remnant scan, AtlasLens remembers the runes from a recognised reward you click in a Grand Expedition. A red × marks previously recorded runes and BEST CHAIN prioritises new effects, including combinations with two propagating runes. No extra confirmation key. The 34 custom Gold, Green and Red ratings and original rune symbols remain available.
 
-<p align="center"><img src="docs/settings-v0.4.8.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.4.8.png" alt="All 34 personal rune ratings" width="410"></p>
+<p align="center"><img src="docs/settings-v0.4.9.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.4.9.png" alt="All 34 personal rune ratings" width="410"></p>
 
 ## What AtlasLens does
 
@@ -87,7 +95,7 @@ Focus on the runes that actually carry forward. A gold star is the highest prior
 
 Click any of the 34 rune rows to cycle Gold → Green → Red → Gold. Your preferences are saved locally; Reset ratings restores the defaults. Only recognised gold-framed carry-over runes are marked.
 
-When a recognised Grand Expedition reward is clicked after your manual scan, AtlasLens records its propagating runes locally. A red × means the rune was previously recorded in this tracked chain; it contributes no additional value to BEST CHAIN. A grey ? marks an uncertain earlier selection; it does not count as a confidently new effect. A new logbook area/seed clears the history automatically through the local `Client.txt` area entries. **Clear chain** is available if you change your plan. Selection tracking is inferred from clicks, not a read of actual in-game activation; unreadable rows or a missing log are not guessed. Rerolls or missed clicks can leave the local history out of sync; ambiguous earlier observations are retained with a grey ? rather than silently discarded.
+When a recognised Grand Expedition reward is clicked after your manual scan, AtlasLens records its propagating runes locally. A red × means the rune was previously recorded in this tracked chain; it contributes no additional value to BEST CHAIN. A grey ? marks an uncertain earlier selection or a shared Bait/Power glyph that could not be distinguished; it does not count as a confidently new effect. A new logbook area/seed clears the history automatically through the local `Client.txt` area entries. **Clear chain** is available if you change your plan. Selection tracking is inferred from clicks, not a read of actual in-game activation; unreadable rows or a missing log are not guessed. If the log is temporarily unavailable, earlier observations remain visible as uncertain until the area is confirmed again. Rerolls or missed clicks can leave the local history out of sync; ambiguous earlier observations are retained with a grey ? rather than silently discarded.
 
 <p align="center"><img src="docs/rune-chain-v0.4.3.png" alt="Illustrative red cross for already-selected Opulent and BEST CHAIN for two new runes" width="680"></p>
 
