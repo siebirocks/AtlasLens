@@ -1,0 +1,2 @@
+799a08353c8a5979c2e6682ccc56197f0507d6eeb0ac7f2b5b312da805b82856  AtlasLens-0.4.9-Setup-Windows-x64.exe
+c9993d186d7f301251378e29e37f0de63a9c27079717c1a1934b99b63c00fc05  AtlasLens-0.4.9-Windows-x64-Portable.zip
