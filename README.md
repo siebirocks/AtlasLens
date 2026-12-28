@@ -9,7 +9,7 @@ AtlasLens started with a simple idea: spending more time playing and less time s
 </p>
 
 <p align="center">
-  <img src="docs/main-window-v0.5.0.png" alt="AtlasLens main window with the three overlay features" width="410">
+  <img src="docs/main-window-v0.5.1.png" alt="AtlasLens main window with the three overlay features" width="410">
 </p>
 
 ## Get started
@@ -18,12 +18,20 @@ Choose the version that suits you. Both use the same application; no extra runti
 
 | Version | Download |
 | --- | --- |
-| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.0/AtlasLens-0.5.0-Windows-x64-Portable.zip) |
-| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.0/AtlasLens-0.5.0-Setup-Windows-x64.exe) |
+| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.1/AtlasLens-0.5.1-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.1/AtlasLens-0.5.1-Setup-Windows-x64.exe) |
 
 > **Windows security note:** AtlasLens is currently unsigned. Microsoft Defender SmartScreen or Smart App Control may warn about or block the application. Download only from the official GitHub release, verify the SHA-256 checksums in `SHA256SUMS.txt`, and keep Windows security protections enabled. If Defender detects a threat, please report the exact detection in [GitHub Issues](https://github.com/siebirocks/AtlasLens/issues).
 
-## What's new in 0.5.0
+## What's new in 0.5.1
+
+**Even faster scans.** Overlapping rune candidates now reuse exact comparisons from the same manually captured frame. The bounded cache is discarded after the scan. Bundled recipe names are indexed once, and the OCR image uses faster lossless PNG encoding.
+
+In offline reference-image benchmarks, rune recognition fell from roughly 168 ms to 90–106 ms. PNG encode/decode for OCR preparation fell from roughly 135–150 ms to 7–8 ms. The latter is image preparation, not OCR recognition itself. All 51 reference recognition results still match exactly, and the translated-recipe and decoded-pixel equivalence tests passed.
+
+The measurements are individual Linux stages, not end-to-end Windows in-game timings. The OCR worker, recognition thresholds, prices, hotkeys and three overlay features remain unchanged.
+
+### Improvements introduced in 0.5.0
 
 **Faster recognition, same results.** AtlasLens now reads and compares pixels more efficiently, reuses sample positions and avoids unnecessary temporary allocations. The fallback that searches for a Remnant title uses a bounded local luminance cache.
 
@@ -61,7 +69,7 @@ No changes to market prices or the startup update check.
 
 **Update notifications.** AtlasLens checks GitHub at startup and when you click Check for updates. If a newer stable release is available, a small gold button appears next to the version number. Click it to open the official release page, or use Check again to refresh the available version. Nothing is downloaded or installed automatically, and the market prices work as before.
 
-<p align="center"><img src="docs/update-available-v0.5.0.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
+<p align="center"><img src="docs/update-available-v0.5.1.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
 
 ### Improvements introduced in 0.4.5
 
@@ -79,7 +87,7 @@ AtlasLens now has its own gold compass icon on the executable, taskbar, tray and
 
 **See which runes you have already chosen.** After a normal Remnant scan, AtlasLens remembers the runes from a recognised reward you click in a Grand Expedition. A red × marks previously recorded runes and BEST CHAIN prioritises new effects, including combinations with two propagating runes. No extra confirmation key. The 34 custom Gold, Green and Red ratings and original rune symbols remain available.
 
-<p align="center"><img src="docs/settings-v0.5.0.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.5.0.png" alt="All 34 personal rune ratings" width="410"></p>
+<p align="center"><img src="docs/settings-v0.5.1.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.5.1.png" alt="All 34 personal rune ratings" width="410"></p>
 
 ## What AtlasLens does
 
