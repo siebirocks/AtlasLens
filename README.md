@@ -2,14 +2,14 @@
 
 **Stay in Path of Exile 2. Know what your loot is worth.**
 
-AtlasLens started with a simple idea: spending more time playing and less time switching between the game and price-checking websites. It’s a lightweight Windows overlay focused on three things: stash prices, remnant rewards, and building a good rune chain.
+AtlasLens started with a simple idea: spending more time playing and less time switching between the game and price-checking websites. It’s a lightweight Windows overlay focused on four things: stash prices, Remnant rewards, rune chains, and Ritual Favours.
 
 <p align="center">
   <a href="https://github.com/siebirocks/AtlasLens/releases/latest"><strong>Download AtlasLens</strong></a> · Windows x64 · Portable or Installer · English / Deutsch
 </p>
 
 <p align="center">
-  <img src="docs/main-window-v0.5.6.png" alt="AtlasLens main window with the three overlay features" width="410">
+  <img src="docs/main-window-v0.5.7.png" alt="AtlasLens main window with the four overlay features" width="410">
 </p>
 
 ## Get started
@@ -18,12 +18,22 @@ Choose the version that suits you. Both use the same application; no extra runti
 
 | Version | Download |
 | --- | --- |
-| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.6/AtlasLens-0.5.6-Windows-x64-Portable.zip) |
-| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.6/AtlasLens-0.5.6-Setup-Windows-x64.exe) |
+| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.7/AtlasLens-0.5.7-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.7/AtlasLens-0.5.7-Setup-Windows-x64.exe) |
 
 > **Windows security note:** AtlasLens is currently unsigned. Microsoft Defender SmartScreen or Smart App Control may warn about or block the application. Download only from the official GitHub release, verify the SHA-256 checksums in `SHA256SUMS.txt`, and keep Windows security protections enabled. If Defender detects a threat, please report the exact detection in [GitHub Issues](https://github.com/siebirocks/AtlasLens/issues).
 
-## What's new in 0.5.6
+## What's new in 0.5.7
+
+**Cleaner stash prices.** The currency icon now sits in the top-right corner of each occupied slot. A compact, centered amount at the bottom leaves more of the item visible. Silver means Exalted, yellow means Chaos and amber means Divine. Remnant price badges retain the 0.5.6 design.
+
+**Ritual Price Checker.** Open Favours and use the same scan hotkey. AtlasLens shows the whole-stack value of confidently recognized supported Omens and other fixed-market items when their count is readable. This is a first limited version: unreadable or ambiguous items and variable equipment receive no guessed valuation.
+
+**Best Chain fixes.** The additional same-frame frame/spike recognition handles the pale and blue-framed gold crowns from two reported examples. Identical confirmed carry effects still use the highest known reward price to break ties.
+
+The combined automated tests passed (126 top-level tests and 176 subtests), including the reported-photo replays. Native Windows ingame recognition and Ritual quantity OCR still need a smoke test. The market requests and manual single-capture workflow are unchanged.
+
+### Improvements introduced in 0.5.6
 
 **Spot the value instantly.** Prices are now bold, easy to read and color-coded by currency: gold for Divine, violet for Chaos and blue for Exalted. Each badge uses the actual currency icon, and Remnant rewards are neatly aligned with a larger star for the highest known value.
 
@@ -80,7 +90,7 @@ No changes to market prices or the startup update check.
 
 **Update notifications.** AtlasLens checks GitHub at startup and when you click Check for updates. If a newer stable release is available, a small gold button appears next to the version number. Click it to open the official release page, or use Check again to refresh the available version. Nothing is downloaded or installed automatically, and the market prices work as before.
 
-<p align="center"><img src="docs/update-available-v0.5.6.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
+<p align="center"><img src="docs/update-available-v0.5.7.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
 
 ### Improvements introduced in 0.4.5
 
@@ -98,15 +108,15 @@ AtlasLens now has its own gold compass icon on the executable, taskbar, tray and
 
 **See which runes you have already chosen.** After a normal Remnant scan, AtlasLens remembers the runes from a recognised reward you click in a Grand Expedition. A red × marks previously recorded runes and BEST CHAIN prioritises new effects, including combinations with two propagating runes. No extra confirmation key. The 34 custom Gold, Green and Red ratings and original rune symbols remain available.
 
-<p align="center"><img src="docs/settings-v0.5.6.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.5.6.png" alt="All 34 personal rune ratings" width="410"></p>
+<p align="center"><img src="docs/settings-v0.5.7.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.5.7.png" alt="All 34 personal rune ratings" width="410"></p>
 
 ## What AtlasLens does
 
 ### Stash Price Checker
 
-See the individual market value of currency, runes, essences and other supported stash contents directly on their occupied slots. Gold, violet and blue price badges distinguish Divine, Chaos and Exalted; empty or unreadable slots have no speculative prices. The public market data refreshes in the background, so you don't have to look up each item separately.
+See the individual market value of currency, runes, essences and other supported stash contents directly on their occupied slots. A real currency icon in the upper-right and a compact bold number at the bottom distinguish Exalted (silver), Chaos (yellow) and Divine (amber). Empty or unreadable slots have no speculative prices. The public market data refreshes in the background, so you don't have to look up each item separately.
 
-<p align="center"><img src="docs/stash-prices-v0.5.6.png" alt="Currency stash with per-item Exalted, Chaos and Divine prices" width="760"></p>
+<p align="center"><img src="docs/stash-prices-v0.5.7.png" alt="Currency stash with per-item Exalted, Chaos and Divine prices" width="760"></p>
 
 <sub>Illustrative preview using a grayscale currency-tab reference and a recorded market snapshot from 27 December 2026. Prices are per item, not per stack.</sub>
 
@@ -117,6 +127,14 @@ See what each readable reward is worth in Exalted, Chaos or Divine Orbs. Compact
 <p align="center"><img src="docs/remnant-prices-v0.5.6.png" alt="Compact aligned Remnant reward prices with gold and violet currency badges and highest-value star" width="760"></p>
 
 <sub>Illustrative offline rendering of the current price layout on a public game reference using a recorded market snapshot, not a live Windows screenshot.</sub>
+
+### Ritual Price Checker
+
+Open the Favours window and press your normal scan hotkey. The overlay uses the compact inventory price design and values the **entire visible stack** (unlike the per-item Stash display). Supported, confidently identified Omens and other fixed-market items receive a price only when their quantity and current market quote are known. Shared currency-tier artwork, variable equipment and unreadable quantities are skipped rather than guessed. The feature has its own ON/OFF toggle.
+
+<p align="center"><img src="docs/ritual-prices-v0.5.7.png" alt="Illustrative Ritual Favours test grid showing supported prices and skipped unknown items" width="600"></p>
+
+<sub>Illustrative synthetic test grid using the actual 0.5.7 layout, public catalog descriptors and recorded market-price data. Not a live gameplay screenshot.</sub>
 
 ### Rune Chain Checker
 
@@ -133,7 +151,7 @@ After a manual Remnant scan, click the reward row to the right of the rune symbo
 ## Controls
 
 1. Start AtlasLens and open Path of Exile 2 in borderless windowed mode.
-2. Open a supported stash tab or Remnant panel.
+2. Open a supported stash tab, Remnant panel, or Ritual Favours window.
 3. Press **Alt + F** to scan. Scan again after switching tabs or rerolling a remnant.
 4. Choose a recognized reward by clicking the reward row to the right of the rune symbols, then scan the next Remnant to see the observed rune history.
 5. Hover over a selected rune in the compact strip to see its name; press **Ctrl + Alt + Backspace** to hide the overlay.
@@ -144,7 +162,7 @@ You can change the scan hotkey, currency, language, opacity and font size in **S
 
 Something missing? Found a bug or a way to make AtlasLens better? [Open an issue](https://github.com/siebirocks/AtlasLens/issues). Please include the version you're using and a short description of what happened.
 
-The Portable ZIP includes the complete source, build instructions and third-party notices.
+The Portable ZIP includes the complete source, build instructions, visual-descriptor source attribution and third-party notices.
 
 ---
 
