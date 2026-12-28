@@ -1,0 +1,2 @@
+2aae8c6d8a64d50c081e2eb56a69e7bc5f123527cad009a488a565239b57470f  AtlasLens-0.5.6-Setup-Windows-x64.exe
+4f97e33418906142a3458769b15288319716eabcbc31d1a120162c34aba8c8c1  AtlasLens-0.5.6-Windows-x64-Portable.zip
