@@ -9,7 +9,7 @@ AtlasLens started with a simple idea: spending more time playing and less time s
 </p>
 
 <p align="center">
-  <img src="docs/main-window-v0.5.1.png" alt="AtlasLens main window with the three overlay features" width="410">
+  <img src="docs/main-window-v0.5.6.png" alt="AtlasLens main window with the three overlay features" width="410">
 </p>
 
 ## Get started
@@ -18,12 +18,23 @@ Choose the version that suits you. Both use the same application; no extra runti
 
 | Version | Download |
 | --- | --- |
-| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.1/AtlasLens-0.5.1-Windows-x64-Portable.zip) |
-| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.1/AtlasLens-0.5.1-Setup-Windows-x64.exe) |
+| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.6/AtlasLens-0.5.6-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.6/AtlasLens-0.5.6-Setup-Windows-x64.exe) |
 
 > **Windows security note:** AtlasLens is currently unsigned. Microsoft Defender SmartScreen or Smart App Control may warn about or block the application. Download only from the official GitHub release, verify the SHA-256 checksums in `SHA256SUMS.txt`, and keep Windows security protections enabled. If Defender detects a threat, please report the exact detection in [GitHub Issues](https://github.com/siebirocks/AtlasLens/issues).
 
-## What's new in 0.5.1
+## What's new in 0.5.6
+
+**Spot the value instantly.** Prices are now bold, easy to read and color-coded by currency: gold for Divine, violet for Chaos and blue for Exalted. Each badge uses the actual currency icon, and Remnant rewards are neatly aligned with a larger star for the highest known value.
+
+- Stash prices appear only where an item is visibly present, rather than in empty slots.
+- Remnant recognition handles compact panels more reliably and can re-read missing reward text from the same manual scan. Unknown prices remain marked with a dash.
+- Best Chain compares single and double carry-over choices, including the best known option when all runes are rated red. Unclear rune identities display a grey ? instead of a misleading rating.
+- Rune history now recognizes clicks in the blank part of the confirmed reward row to the right of the rune symbols.
+
+The automated tests passed (115 top-level tests and 164 subtests). Native Windows gameplay testing of the rune-history improvements is still pending. Prices and the manual scan workflow remain unchanged.
+
+### Improvements introduced in 0.5.1
 
 **Even faster scans.** Overlapping rune candidates now reuse exact comparisons from the same manually captured frame. The bounded cache is discarded after the scan. Bundled recipe names are indexed once, and the OCR image uses faster lossless PNG encoding.
 
@@ -69,7 +80,7 @@ No changes to market prices or the startup update check.
 
 **Update notifications.** AtlasLens checks GitHub at startup and when you click Check for updates. If a newer stable release is available, a small gold button appears next to the version number. Click it to open the official release page, or use Check again to refresh the available version. Nothing is downloaded or installed automatically, and the market prices work as before.
 
-<p align="center"><img src="docs/update-available-v0.5.1.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
+<p align="center"><img src="docs/update-available-v0.5.6.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
 
 ### Improvements introduced in 0.4.5
 
@@ -87,31 +98,33 @@ AtlasLens now has its own gold compass icon on the executable, taskbar, tray and
 
 **See which runes you have already chosen.** After a normal Remnant scan, AtlasLens remembers the runes from a recognised reward you click in a Grand Expedition. A red × marks previously recorded runes and BEST CHAIN prioritises new effects, including combinations with two propagating runes. No extra confirmation key. The 34 custom Gold, Green and Red ratings and original rune symbols remain available.
 
-<p align="center"><img src="docs/settings-v0.5.1.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.5.1.png" alt="All 34 personal rune ratings" width="410"></p>
+<p align="center"><img src="docs/settings-v0.5.6.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.5.6.png" alt="All 34 personal rune ratings" width="410"></p>
 
 ## What AtlasLens does
 
 ### Stash Price Checker
 
-See the individual market value of currency, runes, essences and other supported stash contents directly beside their slots. The public market data refreshes in the background, so you don't have to look up each item separately.
+See the individual market value of currency, runes, essences and other supported stash contents directly on their occupied slots. Gold, violet and blue price badges distinguish Divine, Chaos and Exalted; empty or unreadable slots have no speculative prices. The public market data refreshes in the background, so you don't have to look up each item separately.
 
-<p align="center"><img src="docs/stash-prices-v0.4.2.png" alt="Currency stash with per-item Exalted, Chaos and Divine prices" width="760"></p>
+<p align="center"><img src="docs/stash-prices-v0.5.6.png" alt="Currency stash with per-item Exalted, Chaos and Divine prices" width="760"></p>
 
 <sub>Illustrative preview using a grayscale currency-tab reference and a recorded market snapshot from 27 December 2026. Prices are per item, not per stack.</sub>
 
 ### Remnant Price Checker
 
-See what each visible reward is worth in Exalted, Chaos or Divine Orbs. The reward with the highest reliably recognised value gets a star, making it easier to decide what to pick at a glance.
+See what each readable reward is worth in Exalted, Chaos or Divine Orbs. Compact badges display the actual currency icon, amount and denomination. The highest known value gets a larger gold star; an unreadable or unpriced reward remains —.
 
-<p align="center"><img src="docs/remnant-prices.png" alt="Remnant price preview with currency symbols" width="760"></p>
+<p align="center"><img src="docs/remnant-prices-v0.5.6.png" alt="Compact aligned Remnant reward prices with gold and violet currency badges and highest-value star" width="760"></p>
+
+<sub>Illustrative offline rendering of the current price layout on a public game reference using a recorded market snapshot, not a live Windows screenshot.</sub>
 
 ### Rune Chain Checker
 
 Focus on the runes that actually carry forward. A gold star is the highest priority, green means keep, and red means consider rerolling. Opulent defaults to Gold, but any rune can be assigned Gold, Green or Red. When two or more runes carry forward, AtlasLens compares recognised combinations by distinct Gold runes first, then Green runes, then fewer Red runes.
 
-Click any of the 34 rune rows to cycle Gold → Green → Red → Gold. Your preferences are saved locally; Reset ratings restores the defaults. Only recognised gold-framed carry-over runes are marked.
+Click any of the 34 rune rows to cycle Gold → Green → Red → Gold. Your preferences are saved locally; Reset ratings restores the defaults. Only visible gold-framed carry-over runes are marked; a crown with an unclear identity shows ?. Currency badge colors are separate from rune ratings.
 
-When a recognised Grand Expedition reward is clicked after your manual scan, AtlasLens records its propagating runes locally. A red × means the rune was previously recorded in this tracked chain; it contributes no additional value to BEST CHAIN. A grey ? marks an uncertain earlier selection or a shared Bait/Power glyph that could not be distinguished; it does not count as a confidently new effect. A new logbook area/seed clears the history automatically through the local `Client.txt` area entries. **Clear chain** is available if you change your plan. Selection tracking is inferred from clicks, not a read of actual in-game activation; unreadable rows or a missing log are not guessed. If the log is temporarily unavailable, earlier observations remain visible as uncertain until the area is confirmed again. Rerolls or missed clicks can leave the local history out of sync; ambiguous earlier observations are retained with a grey ? rather than silently discarded.
+After a manual Remnant scan, click the reward row to the right of the rune symbols. AtlasLens records the observed choice and its recognized propagating runes locally. A red × means the rune was previously recorded in this tracked chain; it contributes no additional value to BEST CHAIN. A grey ? marks an uncertain earlier selection or a shared Bait/Power glyph that could not be distinguished; it does not count as a confidently new effect. A new logbook area/seed clears the history automatically through the local `Client.txt` area entries. **Clear chain** is available if you change your plan. Selection tracking is inferred from clicks, not a read of actual in-game activation; unreadable rows or a missing log are not guessed. If the log is temporarily unavailable, earlier observations remain visible as uncertain until the area is confirmed again. Rerolls or missed clicks can leave the local history out of sync; ambiguous earlier observations are retained with a grey ? rather than silently discarded.
 
 <p align="center"><img src="docs/rune-chain-v0.4.3.png" alt="Illustrative red cross for already-selected Opulent and BEST CHAIN for two new runes" width="680"></p>
 
@@ -122,7 +135,8 @@ When a recognised Grand Expedition reward is clicked after your manual scan, Atl
 1. Start AtlasLens and open Path of Exile 2 in borderless windowed mode.
 2. Open a supported stash tab or Remnant panel.
 3. Press **Alt + F** to scan. Scan again after switching tabs or rerolling a remnant.
-4. Hover over a selected rune in the compact strip to see its name; press **Ctrl + Alt + Backspace** to hide the overlay.
+4. Choose a recognized reward by clicking the reward row to the right of the rune symbols, then scan the next Remnant to see the observed rune history.
+5. Hover over a selected rune in the compact strip to see its name; press **Ctrl + Alt + Backspace** to hide the overlay.
 
 You can change the scan hotkey, currency, language, opacity and font size in **Settings**. Change rune priorities in **Edit rune ratings**. If another price overlay also uses Alt + F, close it first or choose a different shortcut.
 
