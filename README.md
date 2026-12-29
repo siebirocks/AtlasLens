@@ -8,30 +8,29 @@ AtlasLens is a free, lightweight Windows overlay for stash prices, Remnant rewar
   <a href="https://github.com/siebirocks/AtlasLens/releases/latest"><strong>Download AtlasLens</strong></a> · Windows x64 · Portable or Installer · English / Deutsch
 </p>
 
-<p align="center"><img src="docs/main-window-v0.5.21.png" alt="AtlasLens 0.5.21 main window" width="410"></p>
+<p align="center"><img src="docs/main-window-v0.5.26.png" alt="AtlasLens 0.5.26 main window" width="410"></p>
 
 ## Get started
 
 | Version | Download |
 | --- | --- |
-| **Portable** — unzip and run AtlasLens.exe | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.21/AtlasLens-0.5.21-Windows-x64-Portable.zip) |
-| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.21/AtlasLens-0.5.21-Setup-Windows-x64.exe) |
+| **Portable** — unzip and run AtlasLens.exe | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.26/AtlasLens-0.5.26-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.26/AtlasLens-0.5.26-Setup-Windows-x64.exe) |
 
-Both contain the same application. The Portable ZIP is just 3.75 MB and contains only the executable, runtime data, a quick-start guide, checksums and license notices. No additional runtime downloads, test files or benchmarks.
+Both contain the same application. The Portable ZIP is just 3.88 MB and contains only the executable, runtime data, a quick-start guide, checksums and license notices. No additional runtime downloads, test files or benchmarks.
 
 Fully exit the older version before upgrading. If you extract the ZIP into a new folder, copy your existing settings.json there to retain your personal rune ratings and hotkeys.
 
 > **Windows security note:** AtlasLens is unsigned. Microsoft Defender SmartScreen or Smart App Control may warn or block the application. Download only from the official GitHub release, verify SHA-256 checksums, and keep Windows security protections enabled.
 
-## What's new in 0.5.21
+## What's new in 0.5.26
 
-- **Ritual Uniques.** A built-in catalogue of 506 artwork references helps identify Unique rewards, including multi-slot armour and weapons, in addition to Omens and other supported stackable rewards.
-- **Safer pricing.** Unique estimates are marked with ~. Improved identity checking prevents a mismatched artwork name from receiving a different item's price. Public market responses use conditional caching.
-- **Better Rune Chain recognition.** Additional recovery for repeated blue/gold carry-over frames and second crowns. Unclear symbols remain grey ? rather than guessed.
-- **More reliable Ritual scans.** Better recovery for faint slot borders, blue backgrounds and partly unreadable quantities.
-- **Smaller, cleaner download.** Development source and tests are kept out of the user-facing portable and installer packages.
+- **Better Ritual Unique recognition.** Refined recognition of dim orange rarity ornaments and bright or compact artwork. The darker frame path now uses the same conservative recovery pipeline.
+- **More reliable Omen scans.** Faint artwork can be recovered when the identity is clear, with per-item prices when a stack count is unreadable.
+- **Clearer diagnostics.** The log includes the running version and recognition-stage counts, making reports easier to investigate.
+- **Same familiar overlay.** Remnant pricing, Best Chain, Stash prices and the manual scan controls are unchanged.
 
-165 main tests, 89 subtests and the full race-detector suite passed. Live in-game recognition is still being refined; an unknown item receives no speculative price. [Release history](https://github.com/siebirocks/AtlasLens/releases).
+181 main tests and 101 subtests passed, including focused race checks and Windows cross-build verification. Actual in-game coverage is not yet verified for every Unique and Omen. Unknown items receive no speculative price. [Release history](https://github.com/siebirocks/AtlasLens/releases).
 
 ## Features
 
@@ -53,7 +52,7 @@ Only the gold-framed runes that carry forward are rated. Gold is top priority, G
 
 The compact rune strip shows previously observed choices in the current chain. A red × indicates an already recorded rune; a grey ? indicates uncertainty. Local selection history is inferred from clicks and confirmed area entries, not read from game memory.
 
-<p align="center"><img src="docs/rune-ratings-v0.5.21.png" alt="All 34 customizable rune ratings" width="410"> <img src="docs/rune-dropdown-v0.5.21.png" alt="Direct Gold, Green and Red selection with keyboard focus" width="410"></p>
+<p align="center"><img src="docs/rune-ratings-v0.5.26.png" alt="All 34 customizable rune ratings" width="410"> <img src="docs/rune-dropdown-v0.5.26.png" alt="Direct Gold, Green and Red selection with keyboard focus" width="410"></p>
 
 <p align="center"><img src="docs/selected-runes-v0.4.6.png" alt="Illustrative compact selected-rune strip and hover tooltip" width="760"></p>
 
@@ -77,7 +76,7 @@ Identifiable Uniques receive an approximate market reference marked ~ across the
 
 Change your hotkey, currency, language, opacity or font size in Settings. Use Edit rune ratings to customize priorities. Check for updates runs in the background when requested and opens the official release page when a new version is available.
 
-<p align="center"><img src="docs/settings-v0.5.21.png" alt="Compact settings" width="410"> <img src="docs/update-available-v0.5.21.png" alt="Illustrative update notification" width="410"></p>
+<p align="center"><img src="docs/settings-v0.5.26.png" alt="Compact settings" width="410"> <img src="docs/update-available-v0.5.26.png" alt="Illustrative update notification" width="410"></p>
 
 <sub>Application previews are rendered from the current UI layout; the update notification is illustrative.</sub>
 
@@ -85,8 +84,9 @@ Change your hotkey, currency, language, opacity or font size in Settings. Use Ed
 
 Found a bug or have an idea? [Open an issue](https://github.com/siebirocks/AtlasLens/issues) with your version and what happened. A native screenshot with the overlay, if you have one, can help improve recognition.
 
-[Source code for 0.5.21](source/AtlasLens-0.5.21-Source.zip) is available separately for developers. You do not need it to run AtlasLens.
+[Source code for 0.5.26](source/AtlasLens-0.5.26-Source.zip) is available separately for developers. You do not need it to run AtlasLens.
 
 ---
 
 *AtlasLens is an independent, non-commercial project and is not affiliated with or endorsed by Grinding Gear Games. It reads the screen only when you manually trigger a scan, does not send game inputs and does not read game-process memory. Public market data is refreshed separately and cached; updates are not downloaded or installed automatically. [GGG third-party policy](https://www.pathofexile.com/developer/docs#policy). Game art and references belong to their respective owners; data-source notes and third-party notices are included.*
+
