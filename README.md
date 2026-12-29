@@ -9,7 +9,7 @@ AtlasLens started with a simple idea: spending more time playing and less time s
 </p>
 
 <p align="center">
-  <img src="docs/main-window-v0.5.7.png" alt="AtlasLens main window with the four overlay features" width="410">
+  <img src="docs/main-window-v0.5.9.png" alt="AtlasLens main window with the four overlay features" width="410">
 </p>
 
 ## Get started
@@ -18,12 +18,22 @@ Choose the version that suits you. Both use the same application; no extra runti
 
 | Version | Download |
 | --- | --- |
-| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.7/AtlasLens-0.5.7-Windows-x64-Portable.zip) |
-| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.7/AtlasLens-0.5.7-Setup-Windows-x64.exe) |
+| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.9/AtlasLens-0.5.9-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.9/AtlasLens-0.5.9-Setup-Windows-x64.exe) |
 
 > **Windows security note:** AtlasLens is currently unsigned. Microsoft Defender SmartScreen or Smart App Control may warn about or block the application. Download only from the official GitHub release, verify the SHA-256 checksums in `SHA256SUMS.txt`, and keep Windows security protections enabled. If Defender detects a threat, please report the exact detection in [GitHub Issues](https://github.com/siebirocks/AtlasLens/issues).
 
-## What's new in 0.5.7
+## What's new in 0.5.9
+
+**Faster Ritual recognition.** The matching stage is about 2.2× faster in offline benchmarks, with additional guarded alignment recovery for shifted icons. 603 of 756 known controlled icon variants were correctly recognized, up from 587 in 0.5.8. Unsupported or ambiguous items and unreadable counts are still left unpriced rather than deliberately guessed.
+
+**Faster stash scans.** The tab detector is roughly twice as fast, with identical classification scores on 42 reference and negative images. The occupied-slot requirement and compact price layout stay the same.
+
+**More reliable Remnant reward text.** A damaged name can now be checked again against the same captured image, requiring the same quantity and verified identity before the price is updated. Rune Chain gold-crown, two-rune, selected-rune and price tie-break regressions passed. The familiar Remnant price badges are unchanged.
+
+111 main tests and 46 subtests passed, plus a separate overlapping Stash-reference suite (8 main and 120 subtests). The full available race test, Linux and Windows vet, cross-build and installer-content verification passed. Benchmark figures refer to individual offline processing stages, not end-to-end live scan times. Native Windows/PoE 2 verification is still pending; unknown lookalikes may be misidentified. See the bundled test report for scope.
+
+### Improvements introduced in 0.5.7
 
 **Cleaner stash prices.** The currency icon now sits in the top-right corner of each occupied slot. A compact, centered amount at the bottom leaves more of the item visible. Silver means Exalted, yellow means Chaos and amber means Divine. Remnant price badges retain the 0.5.6 design.
 
@@ -90,7 +100,7 @@ No changes to market prices or the startup update check.
 
 **Update notifications.** AtlasLens checks GitHub at startup and when you click Check for updates. If a newer stable release is available, a small gold button appears next to the version number. Click it to open the official release page, or use Check again to refresh the available version. Nothing is downloaded or installed automatically, and the market prices work as before.
 
-<p align="center"><img src="docs/update-available-v0.5.7.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
+<p align="center"><img src="docs/update-available-v0.5.9.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
 
 ### Improvements introduced in 0.4.5
 
@@ -108,7 +118,7 @@ AtlasLens now has its own gold compass icon on the executable, taskbar, tray and
 
 **See which runes you have already chosen.** After a normal Remnant scan, AtlasLens remembers the runes from a recognised reward you click in a Grand Expedition. A red × marks previously recorded runes and BEST CHAIN prioritises new effects, including combinations with two propagating runes. No extra confirmation key. The 34 custom Gold, Green and Red ratings and original rune symbols remain available.
 
-<p align="center"><img src="docs/settings-v0.5.7.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.5.7.png" alt="All 34 personal rune ratings" width="410"></p>
+<p align="center"><img src="docs/settings-v0.5.9.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.5.9.png" alt="All 34 personal rune ratings" width="410"></p>
 
 ## What AtlasLens does
 
@@ -134,7 +144,7 @@ Open the Favours window and press your normal scan hotkey. The overlay uses the 
 
 <p align="center"><img src="docs/ritual-prices-v0.5.7.png" alt="Illustrative Ritual Favours test grid showing supported prices and skipped unknown items" width="600"></p>
 
-<sub>Illustrative synthetic test grid using the actual 0.5.7 layout, public catalog descriptors and recorded market-price data. Not a live gameplay screenshot.</sub>
+<sub>Illustrative synthetic test grid using the unchanged 0.5.7–0.5.9 layout, public catalog descriptors and recorded market-price data. Not a live gameplay screenshot.</sub>
 
 ### Rune Chain Checker
 
