@@ -9,21 +9,35 @@ AtlasLens started with a simple idea: spending more time playing and less time s
 </p>
 
 <p align="center">
-  <img src="docs/main-window-v0.5.9.png" alt="AtlasLens main window with the four overlay features" width="410">
+  <img src="docs/main-window-v0.5.14.png" alt="AtlasLens main window with the four overlay features" width="410">
 </p>
 
 ## Get started
 
-Choose the version that suits you. Both use the same application; no extra runtime downloads are needed.
+Choose the version that suits you. Both use the same application; no extra runtime downloads are needed. Fully exit AtlasLens before upgrading. If you extract the portable version to a new folder, copy your existing `settings.json` there to keep your preferences.
 
 | Version | Download |
 | --- | --- |
-| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.9/AtlasLens-0.5.9-Windows-x64-Portable.zip) |
-| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.9/AtlasLens-0.5.9-Setup-Windows-x64.exe) |
+| **Portable** — unzip and run `AtlasLens.exe` | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.14/AtlasLens-0.5.14-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.14/AtlasLens-0.5.14-Setup-Windows-x64.exe) |
 
 > **Windows security note:** AtlasLens is currently unsigned. Microsoft Defender SmartScreen or Smart App Control may warn about or block the application. Download only from the official GitHub release, verify the SHA-256 checksums in `SHA256SUMS.txt`, and keep Windows security protections enabled. If Defender detects a threat, please report the exact detection in [GitHub Issues](https://github.com/siebirocks/AtlasLens/issues).
 
-## What's new in 0.5.9
+## What's new in 0.5.14
+
+**Rune Chain recognition.** Improved recognition of dense gold frames, pale frames and blue-leading Remnant rows. The exact recipe name for embedded-quantity rewards now resolves correctly. Unknown or ambiguous identities still show a grey ? instead of a guessed rating. The familiar Remnant price badges are unchanged.
+
+**Stash prices stay visible.** A click in free space inside a recognized stash keeps its price labels. Clicking a recognized item hides only that price; navigation, scrolling, focus changes and other invalidating inputs clear outdated overlays. Dark Expedition Alloy slots receive an additional guarded occupancy check.
+
+**Ritual prices.** Improved heading detection and quantity recovery using the same manual screenshot. If a supported item and quote are recognized but its stack size is unreadable, a clearly marked `/ea` unit price appears instead of a guessed total.
+
+**Simpler settings.** Pick Gold, Green or Red and other settings directly from dropdowns. Use the mouse or arrow keys, Enter to confirm and Escape to cancel. Custom settings are kept when you reuse your previous `settings.json`. The legacy calibration controls are removed.
+
+<p align="center"><img src="docs/rune-dropdown-v0.5.14.png" alt="Direct Gold, Green and Red rune priorities" width="410"> <img src="docs/settings-dropdown-v0.5.14.png" alt="Direct settings dropdown" width="410"></p>
+
+137 main tests and 49 subtests passed. The focused race checks, Linux and Windows vet, x64 cross-build and installer-content verification passed. Latest reported Remnant reference: all 16 visible carry-over frames matched in three exposure variants with transcribed OCR. Native Windows and live PoE 2 behavior have not been independently verified.
+
+### Improvements introduced in 0.5.9
 
 **Faster Ritual recognition.** The matching stage is about 2.2× faster in offline benchmarks, with additional guarded alignment recovery for shifted icons. 603 of 756 known controlled icon variants were correctly recognized, up from 587 in 0.5.8. Unsupported or ambiguous items and unreadable counts are still left unpriced rather than deliberately guessed.
 
@@ -100,11 +114,11 @@ No changes to market prices or the startup update check.
 
 **Update notifications.** AtlasLens checks GitHub at startup and when you click Check for updates. If a newer stable release is available, a small gold button appears next to the version number. Click it to open the official release page, or use Check again to refresh the available version. Nothing is downloaded or installed automatically, and the market prices work as before.
 
-<p align="center"><img src="docs/update-available-v0.5.9.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
+<p align="center"><img src="docs/update-available-v0.5.14.png" alt="AtlasLens main window displaying an Update available button" width="410"></p>
 
 ### Improvements introduced in 0.4.5
 
-Rune selection tracking now uses visual context from the same manual scan to distinguish similar-looking Remnants. A red × means a previously recorded selection; a grey ? means an uncertain selection, such as a changed recipe list. A click on a supported stash slot hides just its price, while a tab change, scroll or other invalidating input hides the old overlay. No new scans, market endpoints, backend or subscription.
+Rune selection tracking now uses visual context from the same manual scan to distinguish similar-looking Remnants. A red × means a previously recorded selection; a grey ? means an uncertain selection, such as a changed recipe list. A click on a supported stash slot hides just its price. As of 0.5.14, clicking free space inside the recognized stash keeps other prices visible; navigation, scrolling and other invalidating input clear the old overlay. No new scans, market endpoints, backend or subscription.
 
 ### App icon introduced in 0.4.4
 
@@ -118,7 +132,7 @@ AtlasLens now has its own gold compass icon on the executable, taskbar, tray and
 
 **See which runes you have already chosen.** After a normal Remnant scan, AtlasLens remembers the runes from a recognised reward you click in a Grand Expedition. A red × marks previously recorded runes and BEST CHAIN prioritises new effects, including combinations with two propagating runes. No extra confirmation key. The 34 custom Gold, Green and Red ratings and original rune symbols remain available.
 
-<p align="center"><img src="docs/settings-v0.5.9.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.5.9.png" alt="All 34 personal rune ratings" width="410"></p>
+<p align="center"><img src="docs/settings-v0.5.14.png" alt="Rounded AtlasLens settings" width="410"> <img src="docs/rune-ratings-v0.5.14.png" alt="All 34 personal rune ratings" width="410"></p>
 
 ## What AtlasLens does
 
@@ -140,17 +154,17 @@ See what each readable reward is worth in Exalted, Chaos or Divine Orbs. Compact
 
 ### Ritual Price Checker
 
-Open the Favours window and press your normal scan hotkey. The overlay uses the compact inventory price design and values the **entire visible stack** (unlike the per-item Stash display). Supported, confidently identified Omens and other fixed-market items receive a price only when their quantity and current market quote are known. Shared currency-tier artwork, variable equipment and unreadable quantities are skipped rather than guessed. The feature has its own ON/OFF toggle.
+Open the Favours window and press your normal scan hotkey. The overlay uses the compact inventory price design and values the **entire visible stack** (unlike the per-item Stash display). Supported, confidently identified Omens and other fixed-market items show a total when their quantity and market quote are known. If the quantity is unreadable but the identity and quote are known, the price is explicitly marked `/ea` for one item. Shared currency-tier artwork, ambiguous identities and variable equipment receive no guessed valuation. The feature has its own ON/OFF toggle.
 
 <p align="center"><img src="docs/ritual-prices-v0.5.7.png" alt="Illustrative Ritual Favours test grid showing supported prices and skipped unknown items" width="600"></p>
 
-<sub>Illustrative synthetic test grid using the unchanged 0.5.7–0.5.9 layout, public catalog descriptors and recorded market-price data. Not a live gameplay screenshot.</sub>
+<sub>Illustrative synthetic test grid using the unchanged 0.5.7 price layout (before the unit-price fallback), public catalog descriptors and recorded market-price data. Not a live gameplay screenshot.</sub>
 
 ### Rune Chain Checker
 
 Focus on the runes that actually carry forward. A gold star is the highest priority, green means keep, and red means consider rerolling. Opulent defaults to Gold, but any rune can be assigned Gold, Green or Red. When two or more runes carry forward, AtlasLens compares recognised combinations by distinct Gold runes first, then Green runes, then fewer Red runes.
 
-Click any of the 34 rune rows to cycle Gold → Green → Red → Gold. Your preferences are saved locally; Reset ratings restores the defaults. Only visible gold-framed carry-over runes are marked; a crown with an unclear identity shows ?. Currency badge colors are separate from rune ratings.
+Click any of the 34 rune rows and choose Gold, Green or Red from the dropdown. Arrow keys move the focus, Enter confirms and Escape cancels without changing your choice. Your preferences are saved locally; Reset ratings restores the defaults. Only visible gold-framed carry-over runes are marked; a crown with an unclear identity shows ?. Currency badge colors are separate from rune ratings.
 
 After a manual Remnant scan, click the reward row to the right of the rune symbols. AtlasLens records the observed choice and its recognized propagating runes locally. A red × means the rune was previously recorded in this tracked chain; it contributes no additional value to BEST CHAIN. A grey ? marks an uncertain earlier selection or a shared Bait/Power glyph that could not be distinguished; it does not count as a confidently new effect. A new logbook area/seed clears the history automatically through the local `Client.txt` area entries. **Clear chain** is available if you change your plan. Selection tracking is inferred from clicks, not a read of actual in-game activation; unreadable rows or a missing log are not guessed. If the log is temporarily unavailable, earlier observations remain visible as uncertain until the area is confirmed again. Rerolls or missed clicks can leave the local history out of sync; ambiguous earlier observations are retained with a grey ? rather than silently discarded.
 
