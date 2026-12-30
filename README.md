@@ -8,29 +8,29 @@ AtlasLens is a free, lightweight Windows overlay for stash prices, Remnant rewar
   <a href="https://github.com/siebirocks/AtlasLens/releases/latest"><strong>Download AtlasLens</strong></a> · Windows x64 · Portable or Installer · English / Deutsch
 </p>
 
-<p align="center"><img src="docs/main-window-v0.5.26.png" alt="AtlasLens 0.5.26 main window" width="410"></p>
+<p align="center"><img src="docs/main-window-v0.5.40.png" alt="AtlasLens 0.5.40 main window" width="410"></p>
 
 ## Get started
 
 | Version | Download |
 | --- | --- |
-| **Portable** — unzip and run AtlasLens.exe | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.26/AtlasLens-0.5.26-Windows-x64-Portable.zip) |
-| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.26/AtlasLens-0.5.26-Setup-Windows-x64.exe) |
+| **Portable** — unzip and run AtlasLens.exe | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.40/AtlasLens-0.5.40-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.5.40/AtlasLens-0.5.40-Setup-Windows-x64.exe) |
 
-Both contain the same application. The Portable ZIP is just 3.88 MB and contains only the executable, runtime data, a quick-start guide, checksums and license notices. No additional runtime downloads, test files or benchmarks.
+Both contain the same application. The Portable ZIP is just 4.40 MB and contains only the executable, runtime data, a quick-start guide, checksums and license notices. No additional runtime downloads, test files or benchmarks.
 
 Fully exit the older version before upgrading. If you extract the ZIP into a new folder, copy your existing settings.json there to retain your personal rune ratings and hotkeys.
 
 > **Windows security note:** AtlasLens is unsigned. Microsoft Defender SmartScreen or Smart App Control may warn or block the application. Download only from the official GitHub release, verify SHA-256 checksums, and keep Windows security protections enabled.
 
-## What's new in 0.5.26
+## What's new in 0.5.40
 
-- **Better Ritual Unique recognition.** Refined recognition of dim orange rarity ornaments and bright or compact artwork. The darker frame path now uses the same conservative recovery pipeline.
-- **More reliable Omen scans.** Faint artwork can be recovered when the identity is clear, with per-item prices when a stack count is unreadable.
-- **Clearer diagnostics.** The log includes the running version and recognition-stage counts, making reports easier to investigate.
-- **Same familiar overlay.** Remnant pricing, Best Chain, Stash prices and the manual scan controls are unchanged.
+- **More reliable recognition.** Additional Unique artwork and Omen recovery, with ambiguity rejected instead of guessed.
+- **Safer pricing.** Per-item values (/ea) for uncertain counts, genuine Divine fallback when exchange rates are unavailable, and correct Best Chain price comparisons independent of display currency.
+- **Freshness and speed.** More accurate market-cache age and backoff, faster cancellation of outdated scans, and more efficient special-stash matching.
+- **One manual scan.** The familiar Remnant, Rune Chain, Ritual and Stash layouts and controls remain unchanged.
 
-181 main tests and 101 subtests passed, including focused race checks and Windows cross-build verification. Actual in-game coverage is not yet verified for every Unique and Omen. Unknown items receive no speculative price. [Release history](https://github.com/siebirocks/AtlasLens/releases).
+225 main tests and 158 subtests passed, including focused race checks and a Windows cross-build. The December 30 offline market audit found valid quotes for all 506 collected Unique artwork references, 36 Omens and four Sagas; 2,184 price badges passed layout checks. Actual in-game recognition is not yet verified for every item and configuration. Unknown items receive no speculative price. [Release history](https://github.com/siebirocks/AtlasLens/releases).
 
 ## Features
 
@@ -52,7 +52,7 @@ Only the gold-framed runes that carry forward are rated. Gold is top priority, G
 
 The compact rune strip shows previously observed choices in the current chain. A red × indicates an already recorded rune; a grey ? indicates uncertainty. Local selection history is inferred from clicks and confirmed area entries, not read from game memory.
 
-<p align="center"><img src="docs/rune-ratings-v0.5.26.png" alt="All 34 customizable rune ratings" width="410"> <img src="docs/rune-dropdown-v0.5.26.png" alt="Direct Gold, Green and Red selection with keyboard focus" width="410"></p>
+<p align="center"><img src="docs/rune-ratings-v0.5.40.png" alt="All 34 customizable rune ratings" width="410"> <img src="docs/rune-dropdown-v0.5.40.png" alt="Direct Gold, Green and Red selection with keyboard focus" width="410"></p>
 
 <p align="center"><img src="docs/selected-runes-v0.4.6.png" alt="Illustrative compact selected-rune strip and hover tooltip" width="760"></p>
 
@@ -60,7 +60,7 @@ The compact rune strip shows previously observed choices in the current chain. A
 
 Open the Favours window and press your normal scan hotkey. Confidently identified stackable rewards show the total value when their quantity is readable. If only the identity and quote are known, /ea labels the individual item price instead of a guessed stack total.
 
-Identifiable Uniques receive an approximate market reference marked ~ across their inventory footprint. This is the lowest available estimated value among listed uncorrupted same-art variants, not the value of individual rolls, corruption or an indistinguishable Runeforged or Runemastered variant. Missing quotes and ambiguous items remain unpriced. Generic rare equipment, tablets and waystones are not appraised.
+Identifiable Uniques receive an approximate market reference marked ~ across their inventory footprint. This is the lowest available estimated value among listed uncorrupted same-art variants (~* when only corrupted references exist), not the value of individual rolls, corruption or an indistinguishable Runeforged or Runemastered variant. Missing quotes and ambiguous items remain unpriced. Generic rare equipment, tablets and waystones are not appraised.
 
 <p align="center"><img src="docs/ritual-prices-v0.5.7.png" alt="Illustrative Ritual stack price layout" width="600"></p>
 
@@ -76,7 +76,7 @@ Identifiable Uniques receive an approximate market reference marked ~ across the
 
 Change your hotkey, currency, language, opacity or font size in Settings. Use Edit rune ratings to customize priorities. Check for updates runs in the background when requested and opens the official release page when a new version is available.
 
-<p align="center"><img src="docs/settings-v0.5.26.png" alt="Compact settings" width="410"> <img src="docs/update-available-v0.5.26.png" alt="Illustrative update notification" width="410"></p>
+<p align="center"><img src="docs/settings-v0.5.40.png" alt="Compact settings" width="410"> <img src="docs/update-available-v0.5.40.png" alt="Illustrative update notification" width="410"></p>
 
 <sub>Application previews are rendered from the current UI layout; the update notification is illustrative.</sub>
 
@@ -84,7 +84,7 @@ Change your hotkey, currency, language, opacity or font size in Settings. Use Ed
 
 Found a bug or have an idea? [Open an issue](https://github.com/siebirocks/AtlasLens/issues) with your version and what happened. A native screenshot with the overlay, if you have one, can help improve recognition.
 
-[Source code for 0.5.26](source/AtlasLens-0.5.26-Source.zip) is available separately for developers. You do not need it to run AtlasLens.
+[Source code for 0.5.40](source/AtlasLens-0.5.40-Source.zip) is available separately for developers. You do not need it to run AtlasLens.
 
 ---
 
