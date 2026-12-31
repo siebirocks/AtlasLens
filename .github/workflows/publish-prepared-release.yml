@@ -53,7 +53,12 @@ jobs:
             exit 1
           fi
           gh release create "$tag" "$portable" "$installer" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target main --title "AtlasLens $version" --notes-file release-notes.md --draft
+          # Record draft asset counters around verification; metadata reads do not download assets.
+          echo "Draft asset counters before verification:"
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | [.id, .name, .downloadCount] | @tsv' || true
           mkdir verified
           gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir verified
           (cd verified && cmp SHA256SUMS.txt ../SHA256SUMS.txt && sha256sum --check SHA256SUMS.txt)
+          echo "Draft asset counters after verification:"
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | [.id, .name, .downloadCount] | @tsv' || true
           gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest
