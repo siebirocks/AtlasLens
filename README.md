@@ -14,23 +14,22 @@ AtlasLens is a free, lightweight Windows overlay for stash prices, Remnant rewar
 
 | Version | Download |
 | --- | --- |
-| **Portable** — unzip the AtlasLens folder and run AtlasLens.exe | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v0.6.7/AtlasLens-0.6.7-Windows-x64-Portable.zip) |
-| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v0.6.7/AtlasLens-0.6.7-Setup-Windows-x64.exe) |
+| **Portable** — unzip the AtlasLens folder and run AtlasLens.exe | [Windows x64 ZIP](https://github.com/siebirocks/AtlasLens/releases/download/v1.0.0/AtlasLens-1.0.0-Windows-x64-Portable.zip) |
+| **Installer** — includes a Start menu entry and uninstaller | [Windows x64 EXE](https://github.com/siebirocks/AtlasLens/releases/download/v1.0.0/AtlasLens-1.0.0-Setup-Windows-x64.exe) |
 
-Both contain the same application. The Portable ZIP is just 3.81 MB and contains only the executable, runtime data, a quick-start guide, checksums and license notices. No additional runtime downloads, test files or benchmarks. Windows PowerShell 5.1 and Windows OCR must be available.
+Both contain the same application. The Portable ZIP is under 4 MB and contains only the executable, runtime data, a quick-start guide, checksums and license notices. No additional runtime downloads, test files or benchmarks. Windows PowerShell 5.1 and Windows OCR must be available.
 
 Fully exit the older version before upgrading. If you extract to a new location, copy your existing settings.json into the new AtlasLens folder to retain your personal rune ratings and hotkeys.
 
 > **Windows security note:** AtlasLens is unsigned. Microsoft Defender SmartScreen or Smart App Control may warn or block the application. Download only from the official GitHub release, compare the downloaded file with the separate SHA256SUMS.txt on the release page, and keep Windows security protections enabled.
 
-## What's new in 0.6.7
+## What's new in 1.0
 
-- **More reliable Remnant prices.** Recovered rows remain distinct even when some rewards have no market price. A similar-looking but different rune will no longer receive another item's price just because its own quote is missing.
-- **Safer build.** Updated to Go 1.27.5, including security fixes. There is no new runtime to install.
-- **Cleaner downloads.** The Portable ZIP keeps everything together in one AtlasLens folder, with clearer English and German instructions.
+- **More reliable local saves.** Improved concurrent access to settings and the market cache.
+- **Clearer stash prices.** Valid prices remain readable on narrow stash slots, with genuine currency conversion when needed.
 - **Same familiar overlay.** Stash pricing, reward badges and editable rune ratings stay in place.
 
-414 automated tests passed; the Windows x64 build and installer payload have been verified. Controlled offline results are not a guarantee of every live in-game result. [Release history](https://github.com/siebirocks/AtlasLens/releases).
+[Release history](https://github.com/siebirocks/AtlasLens/releases).
 
 ## Features
 
@@ -72,7 +71,7 @@ Change your hotkey, currency, language, opacity or font size in Settings. Use Ed
 
 <p align="center"><img src="docs/settings-dropdown-v0.6.7.png" alt="Settings dropdown" width="410"></p>
 
-<sub>Application previews are rendered from the current UI layout; the update notification is illustrative.</sub>
+<sub>Application previews illustrate the interface and may show an earlier version.</sub>
 
 ## Feedback and source
 
